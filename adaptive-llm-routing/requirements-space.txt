@@ -1,8 +1,0 @@
-# Dependencies of the Hugging Face Space (app.py)
-gradio
-numpy
-sentence-transformers
-safetensors
-huggingface_hub
-groq
-requests
