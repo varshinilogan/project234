@@ -10,8 +10,8 @@ predict, before any LLM runs, which model should answer it, so we spend less wit
 | Varshini Loganathan | vl37 |
 | Ziyad Kazi | zk32 |
 
-**Links** (fill in after publishing):
-Hugging Face model: `TODO` · Live demo (Space): `TODO` · Slides/report: `TODO`
+**Links**: 
+Hugging Face model: https://huggingface.co/bob82843/adaptive-llm-router · Live demo (Space): https://huggingface.co/spaces/bob82843/adaptive-llm-routing · Slides/report: `TODO`
 
 ## Hypothesis
 
@@ -153,9 +153,32 @@ refuses to publish without real results. The router weights are tiny (about 2k p
 `GROQ_API_KEY` as a Space *secret* if you want the demo to answer with the chosen model.
 
 ## Results
+## Results
 
-Run `python results.py` for the full tables. **Paste the final test-split policy table here after the
-final run.**
+Run `python results.py` for the full tables (no API keys needed). Held-out test split, n = 160;
+95% intervals are paired bootstrap; costs are estimates from token counts × price.
+
+| Policy | Accuracy % | 95% CI | Δ vs large (pp) | Cost vs large |
+|---|---|---|---|---|
+| Always gpt-oss-120b | 71.9 | [65.0, 78.8] | 0.0 | 1.00 |
+| Always gpt-oss-20b | 62.5 | [55.0, 69.4] | -9.4 | 0.60 |
+| Always qwen2.5-1.5b | 33.1 | [26.2, 40.6] | -38.8 | 0.23 |
+| Always qwen2.5-0.5b | 19.4 | [13.8, 25.6] | -52.5 | 0.07 |
+| Always smollm2-360m | 3.8 | [1.2, 6.9] | -68.1 | 0.05 |
+| Length heuristic (20b / 120b) | 66.2 | [58.8, 73.1] | -5.6 | 0.73 |
+| Learned router, 2 models | 64.4 | [56.9, 71.2] | -7.5 | 0.74 |
+| Learned router, all 5 models | 64.4 | [56.9, 71.9] | -7.5 | 0.77 |
+| Random, same mix as router (all 5) | 65.4 | – | -6.4 | 0.76 |
+| Oracle, all 5 models | 81.9 | [75.6, 87.5] | +10.0 | 0.60 |
+
+**Target (within 3 pp of always-large at ≤ 75% of its cost): not met.** The 2-model router costs
+73.8% of large (ok) but is 7.5 pp less accurate; the 5-model router misses on both.
+
+Findings: (1) the router does no better than random routing with the same model mix, and below the
+simple length heuristic; (2) a dataset/MATH-level baseline predicts correctness better (AUROC
+0.69–0.73) than the question embedding (0.54–0.73), so the embedding adds little beyond knowing the
+dataset and level; (3) the oracle shows routing headroom exists (81.9% at 60% of the cost), but this
+router cannot find it from the question alone.
 
 ## Limitations
 
