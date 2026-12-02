@@ -7,8 +7,8 @@ predict, before any LLM runs, which model should answer it, so we spend less wit
 
 | Name | NetID |
 |---|---|
-| Ziyad Kazi | `TODO: NetID` |
-| Varshini Loganathan | `TODO: NetID` |
+| Varshini Loganathan | vl37 |
+| Ziyad Kazi | zk32 |
 
 **Links** (fill in after publishing):
 Hugging Face model: `TODO` · Live demo (Space): `TODO` · Slides/report: `TODO`
