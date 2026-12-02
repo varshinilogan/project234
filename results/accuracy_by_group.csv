@@ -1,0 +1,51 @@
+scope,group,model,n,accuracy
+all,math,gpt-oss-120b,400,0.7725
+all,math,gpt-oss-20b,400,0.7125
+all,math,qwen2.5-0.5b,400,0.2625
+all,math,qwen2.5-1.5b,400,0.4325
+all,math,smollm2-360m,400,0.005
+all,mmlu_pro,gpt-oss-120b,400,0.72
+all,mmlu_pro,gpt-oss-20b,400,0.63
+all,mmlu_pro,qwen2.5-0.5b,400,0.1725
+all,mmlu_pro,qwen2.5-1.5b,400,0.3025
+all,mmlu_pro,smollm2-360m,400,0.08
+all,math Level 3,gpt-oss-120b,122,0.9508196721311475
+all,math Level 3,gpt-oss-20b,122,0.8852459016393442
+all,math Level 3,qwen2.5-0.5b,122,0.45081967213114754
+all,math Level 3,qwen2.5-1.5b,122,0.6639344262295082
+all,math Level 3,smollm2-360m,122,0.0
+all,math Level 4,gpt-oss-120b,111,0.8018018018018018
+all,math Level 4,gpt-oss-20b,111,0.7567567567567568
+all,math Level 4,qwen2.5-0.5b,111,0.26126126126126126
+all,math Level 4,qwen2.5-1.5b,111,0.43243243243243246
+all,math Level 4,smollm2-360m,111,0.018018018018018018
+all,math Level 5,gpt-oss-120b,167,0.6227544910179641
+all,math Level 5,gpt-oss-20b,167,0.5568862275449101
+all,math Level 5,qwen2.5-0.5b,167,0.12574850299401197
+all,math Level 5,qwen2.5-1.5b,167,0.2634730538922156
+all,math Level 5,smollm2-360m,167,0.0
+test,math,gpt-oss-120b,80,0.7875
+test,math,gpt-oss-20b,80,0.7
+test,math,qwen2.5-0.5b,80,0.225
+test,math,qwen2.5-1.5b,80,0.4
+test,math,smollm2-360m,80,0.0125
+test,mmlu_pro,gpt-oss-120b,80,0.65
+test,mmlu_pro,gpt-oss-20b,80,0.55
+test,mmlu_pro,qwen2.5-0.5b,80,0.1625
+test,mmlu_pro,qwen2.5-1.5b,80,0.2625
+test,mmlu_pro,smollm2-360m,80,0.0625
+test,math Level 3,gpt-oss-120b,23,0.9130434782608695
+test,math Level 3,gpt-oss-20b,23,0.8260869565217391
+test,math Level 3,qwen2.5-0.5b,23,0.43478260869565216
+test,math Level 3,qwen2.5-1.5b,23,0.6956521739130435
+test,math Level 3,smollm2-360m,23,0.0
+test,math Level 4,gpt-oss-120b,30,0.7666666666666667
+test,math Level 4,gpt-oss-20b,30,0.7333333333333333
+test,math Level 4,qwen2.5-0.5b,30,0.2
+test,math Level 4,qwen2.5-1.5b,30,0.3
+test,math Level 4,smollm2-360m,30,0.03333333333333333
+test,math Level 5,gpt-oss-120b,27,0.7037037037037037
+test,math Level 5,gpt-oss-20b,27,0.5555555555555556
+test,math Level 5,qwen2.5-0.5b,27,0.07407407407407407
+test,math Level 5,qwen2.5-1.5b,27,0.25925925925925924
+test,math Level 5,smollm2-360m,27,0.0

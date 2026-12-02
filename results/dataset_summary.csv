@@ -1,0 +1,7 @@
+dataset,partition,n_questions
+math,router_test,80
+math,router_train,240
+math,router_validation,80
+mmlu_pro,router_test,80
+mmlu_pro,router_train,240
+mmlu_pro,router_validation,80

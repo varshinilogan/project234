@@ -1,0 +1,2 @@
+embedding_model,embedding_dim,mean_single_query_latency_ms,mean_embed_tokens,assumed_price_per_m_tokens_usd,mean_embed_cost_usd
+sentence-transformers/all-MiniLM-L6-v2,384,137.9040246799559,72.645,0.008,5.8116e-07

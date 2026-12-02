@@ -1,0 +1,38 @@
+{
+  "model_names": [
+    "smollm2-360m",
+    "qwen2.5-0.5b",
+    "qwen2.5-1.5b",
+    "gpt-oss-20b",
+    "gpt-oss-120b"
+  ],
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "input_dim": 384,
+  "threshold": 0.64,
+  "threshold_two_model": 0.58,
+  "fallback": "gpt-oss-120b",
+  "cascade_order": [
+    "smollm2-360m",
+    "qwen2.5-0.5b",
+    "qwen2.5-1.5b",
+    "gpt-oss-20b",
+    "gpt-oss-120b"
+  ],
+  "mean_cost_usd": {
+    "smollm2-360m": 2.898623781249479e-05,
+    "qwen2.5-0.5b": 3.8009695145831876e-05,
+    "qwen2.5-1.5b": 0.0001109036587916523,
+    "gpt-oss-20b": 0.00028200874999997607,
+    "gpt-oss-120b": 0.0004976324999999735
+  },
+  "training": {
+    "weight_decay": 0.0,
+    "best_epoch": 19,
+    "val_bce": 0.4775758981704712,
+    "lr": 0.01,
+    "batch_size": 64,
+    "optimizer": "Adam",
+    "loss": "BCEWithLogits (mean over questions x models)"
+  },
+  "trained_utc": "2026-12-02T07:17:55.715061+00:00"
+}

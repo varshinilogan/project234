@@ -1,0 +1,255 @@
+policy,group_type,group,category,count,share_of_group,group_size
+router_all,overall,all,saved_correctly,59,0.36875,160
+router_all,overall,all,missed_saving,37,0.23125,160
+router_all,overall,all,large_model_wrong,28,0.175,160
+router_all,overall,all,both_wrong_no_loss,17,0.10625,160
+router_all,overall,all,harmful_misroute,12,0.075,160
+router_all,overall,all,necessary_large,7,0.04375,160
+router_all,dataset,math,saved_correctly,36,0.45,80
+router_all,dataset,math,missed_saving,17,0.2125,80
+router_all,dataset,math,both_wrong_no_loss,10,0.125,80
+router_all,dataset,math,harmful_misroute,7,0.0875,80
+router_all,dataset,math,large_model_wrong,7,0.0875,80
+router_all,dataset,math,necessary_large,3,0.0375,80
+router_all,dataset,mmlu_pro,saved_correctly,23,0.2875,80
+router_all,dataset,mmlu_pro,large_model_wrong,21,0.2625,80
+router_all,dataset,mmlu_pro,missed_saving,20,0.25,80
+router_all,dataset,mmlu_pro,both_wrong_no_loss,7,0.0875,80
+router_all,dataset,mmlu_pro,harmful_misroute,5,0.0625,80
+router_all,dataset,mmlu_pro,necessary_large,4,0.05,80
+router_all,math_level,Level 3,saved_correctly,14,0.6086956521739131,23
+router_all,math_level,Level 3,missed_saving,3,0.13043478260869565,23
+router_all,math_level,Level 3,harmful_misroute,3,0.13043478260869565,23
+router_all,math_level,Level 3,large_model_wrong,2,0.08695652173913043,23
+router_all,math_level,Level 3,necessary_large,1,0.043478260869565216,23
+router_all,math_level,Level 4,saved_correctly,14,0.4666666666666667,30
+router_all,math_level,Level 4,missed_saving,8,0.26666666666666666,30
+router_all,math_level,Level 4,both_wrong_no_loss,5,0.16666666666666666,30
+router_all,math_level,Level 4,large_model_wrong,2,0.06666666666666667,30
+router_all,math_level,Level 4,harmful_misroute,1,0.03333333333333333,30
+router_all,math_level,Level 5,saved_correctly,8,0.2962962962962963,27
+router_all,math_level,Level 5,missed_saving,6,0.2222222222222222,27
+router_all,math_level,Level 5,both_wrong_no_loss,5,0.18518518518518517,27
+router_all,math_level,Level 5,harmful_misroute,3,0.1111111111111111,27
+router_all,math_level,Level 5,large_model_wrong,3,0.1111111111111111,27
+router_all,math_level,Level 5,necessary_large,2,0.07407407407407407,27
+router_all,subject,algebra,saved_correctly,7,0.7,10
+router_all,subject,algebra,missed_saving,2,0.2,10
+router_all,subject,algebra,both_wrong_no_loss,1,0.1,10
+router_all,subject,biology,saved_correctly,4,1.0,4
+router_all,subject,business,saved_correctly,2,0.3333333333333333,6
+router_all,subject,business,both_wrong_no_loss,2,0.3333333333333333,6
+router_all,subject,business,harmful_misroute,2,0.3333333333333333,6
+router_all,subject,chemistry,missed_saving,3,0.6,5
+router_all,subject,chemistry,saved_correctly,2,0.4,5
+router_all,subject,computer science,saved_correctly,6,0.75,8
+router_all,subject,computer science,missed_saving,1,0.125,8
+router_all,subject,computer science,both_wrong_no_loss,1,0.125,8
+router_all,subject,counting_and_probability,saved_correctly,4,0.3333333333333333,12
+router_all,subject,counting_and_probability,harmful_misroute,3,0.25,12
+router_all,subject,counting_and_probability,both_wrong_no_loss,2,0.16666666666666666,12
+router_all,subject,counting_and_probability,missed_saving,2,0.16666666666666666,12
+router_all,subject,counting_and_probability,large_model_wrong,1,0.08333333333333333,12
+router_all,subject,economics,saved_correctly,3,0.6,5
+router_all,subject,economics,missed_saving,1,0.2,5
+router_all,subject,economics,large_model_wrong,1,0.2,5
+router_all,subject,engineering,large_model_wrong,3,0.6,5
+router_all,subject,engineering,missed_saving,2,0.4,5
+router_all,subject,geometry,missed_saving,4,0.3333333333333333,12
+router_all,subject,geometry,saved_correctly,3,0.25,12
+router_all,subject,geometry,both_wrong_no_loss,2,0.16666666666666666,12
+router_all,subject,geometry,necessary_large,2,0.16666666666666666,12
+router_all,subject,geometry,large_model_wrong,1,0.08333333333333333,12
+router_all,subject,health,missed_saving,2,0.3333333333333333,6
+router_all,subject,health,large_model_wrong,2,0.3333333333333333,6
+router_all,subject,health,saved_correctly,2,0.3333333333333333,6
+router_all,subject,history,missed_saving,4,0.5,8
+router_all,subject,history,large_model_wrong,3,0.375,8
+router_all,subject,history,harmful_misroute,1,0.125,8
+router_all,subject,intermediate_algebra,saved_correctly,5,0.45454545454545453,11
+router_all,subject,intermediate_algebra,missed_saving,3,0.2727272727272727,11
+router_all,subject,intermediate_algebra,large_model_wrong,3,0.2727272727272727,11
+router_all,subject,law,large_model_wrong,5,0.5,10
+router_all,subject,law,missed_saving,3,0.3,10
+router_all,subject,law,both_wrong_no_loss,1,0.1,10
+router_all,subject,law,necessary_large,1,0.1,10
+router_all,subject,math,saved_correctly,3,1.0,3
+router_all,subject,number_theory,saved_correctly,7,0.6363636363636364,11
+router_all,subject,number_theory,both_wrong_no_loss,2,0.18181818181818182,11
+router_all,subject,number_theory,missed_saving,1,0.09090909090909091,11
+router_all,subject,number_theory,harmful_misroute,1,0.09090909090909091,11
+router_all,subject,other,harmful_misroute,2,0.4,5
+router_all,subject,other,missed_saving,2,0.4,5
+router_all,subject,other,necessary_large,1,0.2,5
+router_all,subject,philosophy,large_model_wrong,4,0.5714285714285714,7
+router_all,subject,philosophy,missed_saving,1,0.14285714285714285,7
+router_all,subject,philosophy,both_wrong_no_loss,1,0.14285714285714285,7
+router_all,subject,philosophy,necessary_large,1,0.14285714285714285,7
+router_all,subject,physics,missed_saving,1,0.3333333333333333,3
+router_all,subject,physics,saved_correctly,1,0.3333333333333333,3
+router_all,subject,physics,both_wrong_no_loss,1,0.3333333333333333,3
+router_all,subject,prealgebra,saved_correctly,5,0.38461538461538464,13
+router_all,subject,prealgebra,missed_saving,3,0.23076923076923078,13
+router_all,subject,prealgebra,harmful_misroute,3,0.23076923076923078,13
+router_all,subject,prealgebra,large_model_wrong,1,0.07692307692307693,13
+router_all,subject,prealgebra,both_wrong_no_loss,1,0.07692307692307693,13
+router_all,subject,precalculus,saved_correctly,5,0.45454545454545453,11
+router_all,subject,precalculus,missed_saving,2,0.18181818181818182,11
+router_all,subject,precalculus,both_wrong_no_loss,2,0.18181818181818182,11
+router_all,subject,precalculus,large_model_wrong,1,0.09090909090909091,11
+router_all,subject,precalculus,necessary_large,1,0.09090909090909091,11
+router_all,subject,psychology,large_model_wrong,3,0.6,5
+router_all,subject,psychology,both_wrong_no_loss,1,0.2,5
+router_all,subject,psychology,necessary_large,1,0.2,5
+router_all,length_quartile,Q1 short,saved_correctly,17,0.425,40
+router_all,length_quartile,Q1 short,large_model_wrong,9,0.225,40
+router_all,length_quartile,Q1 short,missed_saving,5,0.125,40
+router_all,length_quartile,Q1 short,harmful_misroute,4,0.1,40
+router_all,length_quartile,Q1 short,both_wrong_no_loss,3,0.075,40
+router_all,length_quartile,Q1 short,necessary_large,2,0.05,40
+router_all,length_quartile,Q2,saved_correctly,21,0.5,42
+router_all,length_quartile,Q2,missed_saving,8,0.19047619047619047,42
+router_all,length_quartile,Q2,both_wrong_no_loss,6,0.14285714285714285,42
+router_all,length_quartile,Q2,harmful_misroute,4,0.09523809523809523,42
+router_all,length_quartile,Q2,large_model_wrong,3,0.07142857142857142,42
+router_all,length_quartile,Q3,saved_correctly,14,0.3684210526315789,38
+router_all,length_quartile,Q3,missed_saving,11,0.2894736842105263,38
+router_all,length_quartile,Q3,large_model_wrong,6,0.15789473684210525,38
+router_all,length_quartile,Q3,both_wrong_no_loss,3,0.07894736842105263,38
+router_all,length_quartile,Q3,necessary_large,2,0.05263157894736842,38
+router_all,length_quartile,Q3,harmful_misroute,2,0.05263157894736842,38
+router_all,length_quartile,Q4 long,missed_saving,13,0.325,40
+router_all,length_quartile,Q4 long,large_model_wrong,10,0.25,40
+router_all,length_quartile,Q4 long,saved_correctly,7,0.175,40
+router_all,length_quartile,Q4 long,both_wrong_no_loss,5,0.125,40
+router_all,length_quartile,Q4 long,necessary_large,3,0.075,40
+router_all,length_quartile,Q4 long,harmful_misroute,2,0.05,40
+router_2,overall,all,saved_correctly,66,0.4125,160
+router_2,overall,all,missed_saving,30,0.1875,160
+router_2,overall,all,both_wrong_no_loss,24,0.15,160
+router_2,overall,all,large_model_wrong,21,0.13125,160
+router_2,overall,all,harmful_misroute,12,0.075,160
+router_2,overall,all,necessary_large,7,0.04375,160
+router_2,dataset,math,saved_correctly,40,0.5,80
+router_2,dataset,math,missed_saving,15,0.1875,80
+router_2,dataset,math,both_wrong_no_loss,13,0.1625,80
+router_2,dataset,math,harmful_misroute,6,0.075,80
+router_2,dataset,math,large_model_wrong,4,0.05,80
+router_2,dataset,math,necessary_large,2,0.025,80
+router_2,dataset,mmlu_pro,saved_correctly,26,0.325,80
+router_2,dataset,mmlu_pro,large_model_wrong,17,0.2125,80
+router_2,dataset,mmlu_pro,missed_saving,15,0.1875,80
+router_2,dataset,mmlu_pro,both_wrong_no_loss,11,0.1375,80
+router_2,dataset,mmlu_pro,harmful_misroute,6,0.075,80
+router_2,dataset,mmlu_pro,necessary_large,5,0.0625,80
+router_2,math_level,Level 3,saved_correctly,16,0.6956521739130435,23
+router_2,math_level,Level 3,missed_saving,2,0.08695652173913043,23
+router_2,math_level,Level 3,harmful_misroute,2,0.08695652173913043,23
+router_2,math_level,Level 3,large_model_wrong,1,0.043478260869565216,23
+router_2,math_level,Level 3,both_wrong_no_loss,1,0.043478260869565216,23
+router_2,math_level,Level 3,necessary_large,1,0.043478260869565216,23
+router_2,math_level,Level 4,saved_correctly,15,0.5,30
+router_2,math_level,Level 4,missed_saving,7,0.23333333333333334,30
+router_2,math_level,Level 4,both_wrong_no_loss,5,0.16666666666666666,30
+router_2,math_level,Level 4,large_model_wrong,2,0.06666666666666667,30
+router_2,math_level,Level 4,harmful_misroute,1,0.03333333333333333,30
+router_2,math_level,Level 5,saved_correctly,9,0.3333333333333333,27
+router_2,math_level,Level 5,both_wrong_no_loss,7,0.25925925925925924,27
+router_2,math_level,Level 5,missed_saving,6,0.2222222222222222,27
+router_2,math_level,Level 5,harmful_misroute,3,0.1111111111111111,27
+router_2,math_level,Level 5,large_model_wrong,1,0.037037037037037035,27
+router_2,math_level,Level 5,necessary_large,1,0.037037037037037035,27
+router_2,subject,algebra,saved_correctly,7,0.7,10
+router_2,subject,algebra,missed_saving,2,0.2,10
+router_2,subject,algebra,both_wrong_no_loss,1,0.1,10
+router_2,subject,biology,saved_correctly,4,1.0,4
+router_2,subject,business,saved_correctly,2,0.3333333333333333,6
+router_2,subject,business,both_wrong_no_loss,2,0.3333333333333333,6
+router_2,subject,business,harmful_misroute,2,0.3333333333333333,6
+router_2,subject,chemistry,saved_correctly,4,0.8,5
+router_2,subject,chemistry,missed_saving,1,0.2,5
+router_2,subject,computer science,saved_correctly,6,0.75,8
+router_2,subject,computer science,missed_saving,1,0.125,8
+router_2,subject,computer science,both_wrong_no_loss,1,0.125,8
+router_2,subject,counting_and_probability,saved_correctly,6,0.5,12
+router_2,subject,counting_and_probability,both_wrong_no_loss,3,0.25,12
+router_2,subject,counting_and_probability,harmful_misroute,2,0.16666666666666666,12
+router_2,subject,counting_and_probability,missed_saving,1,0.08333333333333333,12
+router_2,subject,economics,saved_correctly,3,0.6,5
+router_2,subject,economics,missed_saving,1,0.2,5
+router_2,subject,economics,both_wrong_no_loss,1,0.2,5
+router_2,subject,engineering,large_model_wrong,3,0.6,5
+router_2,subject,engineering,missed_saving,2,0.4,5
+router_2,subject,geometry,missed_saving,4,0.3333333333333333,12
+router_2,subject,geometry,saved_correctly,3,0.25,12
+router_2,subject,geometry,both_wrong_no_loss,2,0.16666666666666666,12
+router_2,subject,geometry,harmful_misroute,1,0.08333333333333333,12
+router_2,subject,geometry,large_model_wrong,1,0.08333333333333333,12
+router_2,subject,geometry,necessary_large,1,0.08333333333333333,12
+router_2,subject,health,missed_saving,2,0.3333333333333333,6
+router_2,subject,health,saved_correctly,2,0.3333333333333333,6
+router_2,subject,health,both_wrong_no_loss,1,0.16666666666666666,6
+router_2,subject,health,large_model_wrong,1,0.16666666666666666,6
+router_2,subject,history,large_model_wrong,3,0.375,8
+router_2,subject,history,harmful_misroute,2,0.25,8
+router_2,subject,history,missed_saving,2,0.25,8
+router_2,subject,history,necessary_large,1,0.125,8
+router_2,subject,intermediate_algebra,saved_correctly,5,0.45454545454545453,11
+router_2,subject,intermediate_algebra,missed_saving,3,0.2727272727272727,11
+router_2,subject,intermediate_algebra,large_model_wrong,2,0.18181818181818182,11
+router_2,subject,intermediate_algebra,both_wrong_no_loss,1,0.09090909090909091,11
+router_2,subject,law,large_model_wrong,5,0.5,10
+router_2,subject,law,missed_saving,2,0.2,10
+router_2,subject,law,both_wrong_no_loss,1,0.1,10
+router_2,subject,law,necessary_large,1,0.1,10
+router_2,subject,law,saved_correctly,1,0.1,10
+router_2,subject,math,saved_correctly,3,1.0,3
+router_2,subject,number_theory,saved_correctly,7,0.6363636363636364,11
+router_2,subject,number_theory,both_wrong_no_loss,2,0.18181818181818182,11
+router_2,subject,number_theory,missed_saving,1,0.09090909090909091,11
+router_2,subject,number_theory,harmful_misroute,1,0.09090909090909091,11
+router_2,subject,other,harmful_misroute,2,0.4,5
+router_2,subject,other,missed_saving,2,0.4,5
+router_2,subject,other,necessary_large,1,0.2,5
+router_2,subject,philosophy,large_model_wrong,3,0.42857142857142855,7
+router_2,subject,philosophy,both_wrong_no_loss,2,0.2857142857142857,7
+router_2,subject,philosophy,missed_saving,1,0.14285714285714285,7
+router_2,subject,philosophy,necessary_large,1,0.14285714285714285,7
+router_2,subject,physics,missed_saving,1,0.3333333333333333,3
+router_2,subject,physics,saved_correctly,1,0.3333333333333333,3
+router_2,subject,physics,both_wrong_no_loss,1,0.3333333333333333,3
+router_2,subject,prealgebra,saved_correctly,7,0.5384615384615384,13
+router_2,subject,prealgebra,harmful_misroute,2,0.15384615384615385,13
+router_2,subject,prealgebra,missed_saving,2,0.15384615384615385,13
+router_2,subject,prealgebra,large_model_wrong,1,0.07692307692307693,13
+router_2,subject,prealgebra,both_wrong_no_loss,1,0.07692307692307693,13
+router_2,subject,precalculus,saved_correctly,5,0.45454545454545453,11
+router_2,subject,precalculus,both_wrong_no_loss,3,0.2727272727272727,11
+router_2,subject,precalculus,missed_saving,2,0.18181818181818182,11
+router_2,subject,precalculus,necessary_large,1,0.09090909090909091,11
+router_2,subject,psychology,large_model_wrong,2,0.4,5
+router_2,subject,psychology,both_wrong_no_loss,2,0.4,5
+router_2,subject,psychology,necessary_large,1,0.2,5
+router_2,length_quartile,Q1 short,saved_correctly,18,0.45,40
+router_2,length_quartile,Q1 short,both_wrong_no_loss,7,0.175,40
+router_2,length_quartile,Q1 short,large_model_wrong,5,0.125,40
+router_2,length_quartile,Q1 short,harmful_misroute,4,0.1,40
+router_2,length_quartile,Q1 short,missed_saving,4,0.1,40
+router_2,length_quartile,Q1 short,necessary_large,2,0.05,40
+router_2,length_quartile,Q2,saved_correctly,22,0.5238095238095238,42
+router_2,length_quartile,Q2,missed_saving,7,0.16666666666666666,42
+router_2,length_quartile,Q2,both_wrong_no_loss,7,0.16666666666666666,42
+router_2,length_quartile,Q2,harmful_misroute,4,0.09523809523809523,42
+router_2,length_quartile,Q2,large_model_wrong,2,0.047619047619047616,42
+router_2,length_quartile,Q3,saved_correctly,17,0.4473684210526316,38
+router_2,length_quartile,Q3,missed_saving,8,0.21052631578947367,38
+router_2,length_quartile,Q3,both_wrong_no_loss,5,0.13157894736842105,38
+router_2,length_quartile,Q3,large_model_wrong,4,0.10526315789473684,38
+router_2,length_quartile,Q3,necessary_large,2,0.05263157894736842,38
+router_2,length_quartile,Q3,harmful_misroute,2,0.05263157894736842,38
+router_2,length_quartile,Q4 long,missed_saving,11,0.275,40
+router_2,length_quartile,Q4 long,large_model_wrong,10,0.25,40
+router_2,length_quartile,Q4 long,saved_correctly,9,0.225,40
+router_2,length_quartile,Q4 long,both_wrong_no_loss,5,0.125,40
+router_2,length_quartile,Q4 long,necessary_large,3,0.075,40
+router_2,length_quartile,Q4 long,harmful_misroute,2,0.05,40
