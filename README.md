@@ -138,7 +138,7 @@ routing/
 scripts/hf_publish.py       upload weights + model card; deploy the Space
 static_app/                 in-browser demo (transformers.js + router.json weights)
 notebooks/                  midterm notebook and Colab full-pipeline notebook
-report/  figures/  slides/  final report (LaTeX + PDF), its figures, presentation
+slides/                     presentation
 model_card/                 model card template (filled from results CSVs)
 data/  results/  artifacts/ questions, labels, embeddings · all result tables · router weights
 experiment_results/midterm_pilot/   midterm pilot data and report
