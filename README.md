@@ -14,7 +14,6 @@ predict, before any LLM runs, which model should answer it, so we spend less wit
 
 - Hugging Face model + model card: https://huggingface.co/bob82843/adaptive-llm-router
 - Web app (Hugging Face Space): https://huggingface.co/spaces/bob82843/adaptive-llm-routing
-- Final report: `report/report.pdf` (LaTeX source in `report/`)
 - Slides: `slides/` (also presented in recitation)
 
 ## Hypothesis
