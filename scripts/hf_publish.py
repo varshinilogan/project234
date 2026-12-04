@@ -144,6 +144,27 @@ def publish_space(args) -> None:
           "Optional: add GROQ_API_KEY / CLOUDFLARE_* as Space *secrets* so the demo can call models.")
 
 
+def publish_static(args) -> None:
+    """Free option: a static Space that runs the router in the browser (no Python server)."""
+    from huggingface_hub import HfApi
+
+    api = HfApi()
+    api.create_repo(args.repo_id, repo_type="space", space_sdk="static", exist_ok=True)
+    src = ROOT / "static_app"
+    with tempfile.TemporaryDirectory() as tmp:
+        folder = Path(tmp)
+        for f in src.iterdir():
+            if f.is_file():
+                shutil.copy(f, folder / f.name)
+        (folder / "README.md").write_text(
+            "---\ntitle: Adaptive LLM Routing\nemoji: 🧭\ncolorFrom: blue\ncolorTo: indigo\n"
+            "sdk: static\npinned: false\n---\n\n"
+            "Routing playground for the COMP 345 Adaptive LLM Routing project (runs in your browser).\n")
+        api.upload_folder(folder_path=str(folder), repo_id=args.repo_id, repo_type="space",
+                          commit_message="Deploy static routing playground")
+    print(f"Deployed: https://huggingface.co/spaces/{args.repo_id}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -158,6 +179,9 @@ def main() -> None:
     s.add_argument("--repo-id", required=True)
     s.add_argument("--router-repo", default=None)
     s.set_defaults(func=publish_space)
+    t = sub.add_parser("static", help="free static Space (router runs in the browser)")
+    t.add_argument("--repo-id", required=True)
+    t.set_defaults(func=publish_static)
     args = parser.parse_args()
     args.func(args)
 
