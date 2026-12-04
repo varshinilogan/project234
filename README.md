@@ -10,8 +10,12 @@ predict, before any LLM runs, which model should answer it, so we spend less wit
 | Varshini Loganathan | vl37 |
 | Ziyad Kazi | zk32 |
 
-**Links**: 
-Hugging Face model: https://huggingface.co/bob82843/adaptive-llm-router · Live demo (Space): https://huggingface.co/spaces/bob82843/adaptive-llm-routing · Slides/report: `TODO`
+**Links**
+
+- Hugging Face model + model card: https://huggingface.co/bob82843/adaptive-llm-router
+- Web app (Hugging Face Space): https://huggingface.co/spaces/bob82843/adaptive-llm-routing
+- Final report: `report/report.pdf` (LaTeX source in `report/`)
+- Slides: `slides/` (also presented in recitation)
 
 ## Hypothesis
 
@@ -44,11 +48,11 @@ Quick inference test (needs `pip install -r requirements-full.txt`):
 ```bash
 python demo_inference.py                                   # routes 3 example questions
 python demo_inference.py --question "Solve x^2 - 5x + 6 = 0"
-python demo_inference.py --router <user>/adaptive-llm-router   # load weights from Hugging Face
+python demo_inference.py --router bob82843/adaptive-llm-router   # load weights from Hugging Face
 python demo_inference.py --call                            # also answer with the chosen model (needs a Groq key; the local models are not called by the demo)
 ```
 
-Web app: `pip install -r requirements-space.txt && python app.py`
+Web app: the hosted version is the Space linked above (runs fully in the browser). To run the Gradio version locally: `pip install -r requirements-space.txt && python app.py`. The browser version's source is in `static_app/`.
 
 ## Method
 
@@ -133,6 +137,9 @@ routing/
   train_router.py           train, select thresholds on validation, evaluate on test
   inference.py              load weights and route one question (no torch)
 scripts/hf_publish.py       upload weights + model card; deploy the Space
+static_app/                 in-browser demo (transformers.js + router.json weights)
+notebooks/                  midterm notebook and Colab full-pipeline notebook
+report/  figures/  slides/  final report (LaTeX + PDF), its figures, presentation
 model_card/                 model card template (filled from results CSVs)
 data/  results/  artifacts/ questions, labels, embeddings · all result tables · router weights
 experiment_results/midterm_pilot/   midterm pilot data and report
@@ -143,16 +150,16 @@ tests/                      pytest suite (grading, policies, pipeline, publishin
 
 ```bash
 export HF_TOKEN=hf_...                    # write token
-python scripts/hf_publish.py model --repo-id <user>/adaptive-llm-router \
-    --github-url <repo url> --space-url https://huggingface.co/spaces/<user>/adaptive-llm-routing
-python scripts/hf_publish.py space --repo-id <user>/adaptive-llm-routing --router-repo <user>/adaptive-llm-router
+python scripts/hf_publish.py model --repo-id bob82843/adaptive-llm-router \
+    --github-url https://github.com/varshinilogan/project234 --space-url https://huggingface.co/spaces/bob82843/adaptive-llm-routing
+python scripts/hf_publish.py space --repo-id bob82843/adaptive-llm-routing --router-repo bob82843/adaptive-llm-router
+python scripts/hf_publish.py static --repo-id bob82843/adaptive-llm-routing   # free static (in-browser) Space from static_app/
 ```
 
 The model card is generated from `results/*.csv` (so its numbers match `results.py`) and the script
 refuses to publish without real results. The router weights are tiny (about 2k parameters). Add
 `GROQ_API_KEY` as a Space *secret* if you want the demo to answer with the chosen model.
 
-## Results
 ## Results
 
 Run `python results.py` for the full tables (no API keys needed). Held-out test split, n = 160;
