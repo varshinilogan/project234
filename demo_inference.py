@@ -3,7 +3,7 @@
 
     python demo_inference.py                                  # built-in examples
     python demo_inference.py --question "Solve x^2-5x+6=0"    # your own question
-    python demo_inference.py --router <user>/adaptive-llm-router   # weights from Hugging Face
+    python demo_inference.py --router bob82843/adaptive-llm-router   # weights from Hugging Face
     python demo_inference.py --call                           # ALSO send it to the chosen model
 
 Routing needs only the saved router weights plus the frozen MiniLM embedder.
