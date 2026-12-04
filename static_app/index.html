@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adaptive LLM Routing</title>
+<style>
+ body{font-family:system-ui,sans-serif;max-width:860px;margin:2rem auto;padding:0 1rem;color:#1b1f24;line-height:1.5}
+ h1{margin-bottom:.2rem} .sub{color:#57606a;margin-top:0}
+ textarea{width:100%;min-height:130px;font:inherit;padding:.6rem;box-sizing:border-box}
+ button{font:inherit;padding:.55rem 1.1rem;border:0;border-radius:6px;background:#1f6feb;color:#fff;cursor:pointer}
+ button:disabled{background:#8c959f;cursor:wait}
+ .row{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin:.7rem 0}
+ table{border-collapse:collapse;width:100%;margin-top:1rem} th,td{text-align:left;padding:.4rem .6rem;border-bottom:1px solid #d0d7de}
+ .bar{height:10px;background:#d0d7de;border-radius:5px;min-width:120px} .bar>i{display:block;height:100%;background:#1f6feb;border-radius:5px}
+ tr.chosen td{background:#ddf4ff;font-weight:600} .note{color:#57606a;font-size:.9rem} #status{color:#57606a}
+ .ex{background:none;color:#0969da;padding:.1rem .3rem;text-decoration:underline}
+</style></head><body>
+<h1>Adaptive LLM Routing</h1>
+<p class="sub">COMP 345 term project. A tiny logistic router reads an embedding of your question and predicts, <b>before any LLM runs</b>, whether each of 5 models would answer it correctly. It picks the cheapest model whose predicted probability clears the threshold, otherwise <code>gpt-oss-120b</code>. Everything runs in your browser.</p>
+<textarea id="q" placeholder="Type a math or multiple-choice question..."></textarea>
+<div class="note">Examples:
+ <button class="ex" data-q="What is $1+2+3+\cdots+100$?">sum 1 to 100</button>
+ <button class="ex" data-q="Find the number of ordered pairs of integers $(x,y)$ with $x^2+y^2=2025$.">pairs x²+y²=2025</button>
+ <button class="ex" data-q="Which organelle produces most of a cell's ATP?&#10;&#10;A. Ribosome&#10;B. Mitochondrion&#10;C. Golgi apparatus&#10;D. Lysosome">mitochondria MCQ</button></div>
+<div class="row">
+ <label>Threshold &tau; = <b id="tv">0.64</b></label>
+ <input id="tau" type="range" min="0" max="1" step="0.01" value="0.64">
+ <span class="note">higher = more cautious, more traffic to the large model</span>
+</div>
+<div class="row"><button id="go" disabled>Loading embedding model...</button><span id="status"></span></div>
+<div id="out"></div>
+<p class="note">Costs are estimates from token counts &times; price. The router was trained on 480 questions and did <b>not</b> meet the project's 3-point accuracy target on the held-out test split (see the model card). The in-browser embedding uses a quantised copy of all-MiniLM-L6-v2, so probabilities can differ slightly from the Python version.</p>
+<script type="module">
+import { route } from "./router.js";
+import { pipeline } from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3";
+const $ = id => document.getElementById(id);
+const cfg = await (await fetch("./router.json")).json();
+$("tau").value = cfg.threshold; $("tv").textContent = (+cfg.threshold).toFixed(2);
+let embed;
+try { embed = await pipeline("feature-extraction", "Xenova/all-MiniLM-L6-v2"); }
+catch (e) { $("go").textContent = "Embedding model failed to load"; $("status").textContent = String(e); throw e; }
+$("go").disabled = false; $("go").textContent = "Route";
+async function run() {
+  const text = $("q").value.trim(); if (!text) { $("out").innerHTML = "<p>Enter a question first.</p>"; return; }
+  $("go").disabled = true; $("status").textContent = "embedding...";
+  const t0 = performance.now();
+  const out = await embed(text, { pooling: "mean", normalize: true });
+  const r = route(cfg, Array.from(out.data), +$("tau").value);
+  const ms = Math.round(performance.now() - t0);
+  const rows = cfg.cascade_order.map(n => `<tr class="${n===r.chosen?"chosen":""}"><td>${n}</td>
+    <td>${r.p[n].toFixed(3)}</td><td><div class="bar"><i style="width:${(r.p[n]*100).toFixed(0)}%"></i></div></td>
+    <td>$${cfg.mean_cost_usd[n].toFixed(6)}</td><td>${n===r.chosen?"&larr; chosen":""}</td></tr>`).join("");
+  $("out").innerHTML = `<h3>Routed to <b>${r.chosen}</b></h3>
+    <p>Estimated cost $${r.cost.toFixed(6)} vs $${r.large.toFixed(6)} for always using ${cfg.fallback}
+    (<b>${(r.saving*100).toFixed(0)}%</b> saving). Rule: cheapest model with P(correct) &ge; ${(+$("tau").value).toFixed(2)}, otherwise ${cfg.fallback}.</p>
+    <table><tr><th>model</th><th>P(correct)</th><th></th><th>est. cost / question</th><th></th></tr>${rows}</table>`;
+  $("status").textContent = `${ms} ms`; $("go").disabled = false;
+}
+$("go").onclick = run;
+$("tau").oninput = () => { $("tv").textContent = (+$("tau").value).toFixed(2); if ($("out").innerHTML) run(); };
+document.querySelectorAll(".ex").forEach(b => b.onclick = () => { $("q").value = b.dataset.q.replace(/&#10;/g, "\n"); });
+</script></body></html>
