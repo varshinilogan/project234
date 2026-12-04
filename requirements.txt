@@ -1,3 +1,4 @@
-# Enough to run `python results.py` (and the tests' numeric code)
+# Enough to run `python results.py` and the test suite
 numpy
 pandas
+scikit-learn
