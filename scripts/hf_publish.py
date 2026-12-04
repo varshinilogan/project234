@@ -4,13 +4,16 @@
     export HF_TOKEN=hf_...            # a WRITE token from huggingface.co/settings/tokens
 
     # 1) model weights + auto-filled model card
-    python scripts/hf_publish.py model --repo-id <user>/adaptive-llm-router \
-        --github-url https://github.com/<user>/adaptive-llm-routing \
-        --space-url https://huggingface.co/spaces/<user>/adaptive-llm-routing
+    python scripts/hf_publish.py model --repo-id bob82843/adaptive-llm-router \
+        --github-url https://github.com/varshinilogan/project234 \
+        --space-url https://huggingface.co/spaces/bob82843/adaptive-llm-routing
 
     # 2) the Gradio demo as a free Space (uses the router uploaded in step 1)
-    python scripts/hf_publish.py space --repo-id <user>/adaptive-llm-routing \
-        --router-repo <user>/adaptive-llm-router
+    python scripts/hf_publish.py space --repo-id bob82843/adaptive-llm-routing \
+        --router-repo bob82843/adaptive-llm-router
+
+    # 3) or a free static Space where the router runs in the browser (static_app/)
+    python scripts/hf_publish.py static --repo-id bob82843/adaptive-llm-routing
 
     python scripts/hf_publish.py model --repo-id ... --dry-run     # only render the card
 
@@ -171,8 +174,8 @@ def main() -> None:
     sub = parser.add_subparsers(dest="command", required=True)
     m = sub.add_parser("model")
     m.add_argument("--repo-id", required=True)
-    m.add_argument("--github-url", default="(add GitHub URL)")
-    m.add_argument("--space-url", default="(add Space URL)")
+    m.add_argument("--github-url", default="(https://github.com/varshinilogan/project234)")
+    m.add_argument("--space-url", default="(https://huggingface.co/spaces/bob82843/adaptive-llm-routing)")
     m.add_argument("--dry-run", action="store_true")
     m.set_defaults(func=publish_model)
     s = sub.add_parser("space")
