@@ -81,8 +81,8 @@ Web app: the hosted version is the Space linked above (runs fully in the browser
 | gpt-oss-120B | ~117B | Groq | 0.15 / 0.60 | published |
 
 The three local models have no live per-token price, so their costs rest on stated assumptions; change
-`_scaled_price` in `routing/config.py` if you want a different one. Verify published prices before
-submission, since they change.
+`_scaled_price` in `routing/config.py` if you want a different one. These are all estimated costs especially since we 
+used free accounts, so take it with a grain of salt! 
 
 ## Reproducing the experiment
 
