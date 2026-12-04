@@ -104,6 +104,8 @@ python results.py
 each response is cached under a hash of the exact request, so re-running skips finished work. Set
 `ROUTING_RESPONSES_DIR` to keep raw responses on Drive.
 
+`notebooks/teammate_collect_colab.ipynb`, `notebooks/run_qwen2.5-0.5b_colab.ipynb` and `notebooks/run_qwen2.5-1.5b_colab.ipynb` are helper notebooks we used to split response collection across both team members' Colab GPUs because of free-tier usage limits. Technically, you don't need them, but they have commands listed in there for the project owners for you to understand which one is the original file and how to transfer responses so one notebook has all that you need. Each one collected a share of the questions into shared storage. The cached responses were then combined, so every model has answers for all 800 questions. To reproduce the experiment, `run_full_pipeline_colab.ipynb` or the commands above are enough.
+
 ### Computational resources
 
 | Step | Hardware | Notes |
